@@ -1,0 +1,2235 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>签名 · 人如何把自己生产出来 —— 罗振宇 2026.04.08 分享整理</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;500;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #f4ede0;
+    --paper-2: #ede4d1;
+    --paper-3: #e3d8be;
+    --ink: #14100a;
+    --ink-soft: #332b20;
+    --ink-mute: #5c5142;
+    --ink-faint: #8a7d68;
+    --rule: #c5b899;
+    --rule-soft: #d5ca ae;
+    --moss: #2d4a3e;
+    --moss-deep: #1d3328;
+    --moss-light: #496855;
+    --gold: #8a6f32;
+    --gold-deep: #6b5424;
+    --gold-light: #b8945a;
+    --seal-red: #9c3a28;
+
+    --serif-cn: "Noto Serif SC", "Songti SC", "Source Han Serif SC", "STSong", serif;
+    --serif-en: "Cormorant Garamond", "EB Garamond", "Times New Roman", serif;
+    --sans-cn: "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", sans-serif;
+    --mono: "JetBrains Mono", "SF Mono", Menlo, monospace;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--serif-cn);
+    font-weight: 400;
+    line-height: 1.9;
+    font-size: 17px;
+    letter-spacing: 0.01em;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+
+    background-image:
+      radial-gradient(circle at 15% 25%, rgba(45, 74, 62, 0.02) 0%, transparent 40%),
+      radial-gradient(circle at 85% 75%, rgba(138, 111, 50, 0.025) 0%, transparent 50%),
+      repeating-linear-gradient(
+        0deg,
+        transparent 0px,
+        transparent 2px,
+        rgba(20, 16, 10, 0.008) 2px,
+        rgba(20, 16, 10, 0.008) 3px
+      );
+  }
+
+  ::selection { background: var(--moss); color: var(--paper); }
+
+  /* =================== LAYOUT =================== */
+  .wrap {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+
+  .wrap-wide {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+
+  /* =================== COVER =================== */
+  .cover {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 48px 32px 56px;
+    position: relative;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .cover-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    font-family: var(--sans-cn);
+    font-size: 12px;
+    letter-spacing: 0.3em;
+    color: var(--ink-mute);
+    text-transform: uppercase;
+  }
+
+  .cover-top .vertical-mark {
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+    letter-spacing: 0.5em;
+    color: var(--moss);
+    font-weight: 500;
+  }
+
+  .cover-center {
+    max-width: 900px;
+    margin: 0 auto;
+    text-align: center;
+    padding-top: 4vh;
+    position: relative;
+  }
+
+  .cover-kicker {
+    font-family: var(--serif-en);
+    font-style: italic;
+    font-size: 20px;
+    color: var(--ink-mute);
+    margin-bottom: 36px;
+    letter-spacing: 0.02em;
+  }
+
+  .cover-title-wrap {
+    position: relative;
+    display: inline-block;
+    margin-bottom: 32px;
+  }
+
+  .cover-title {
+    font-family: var(--serif-cn);
+    font-weight: 900;
+    font-size: clamp(88px, 16vw, 200px);
+    line-height: 0.95;
+    letter-spacing: 0.15em;
+    color: var(--ink);
+    position: relative;
+    display: inline-block;
+    z-index: 2;
+  }
+
+  /* 印章效果 */
+  .seal {
+    position: absolute;
+    width: 96px;
+    height: 96px;
+    top: -8px;
+    right: -72px;
+    background: var(--seal-red);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform: rotate(-8deg);
+    z-index: 3;
+    box-shadow: 2px 3px 0 rgba(156, 58, 40, 0.2);
+    border: 3px double rgba(244, 237, 224, 0.4);
+  }
+
+  .seal-inner {
+    color: var(--paper);
+    font-family: var(--serif-cn);
+    font-weight: 700;
+    font-size: 42px;
+    letter-spacing: 0;
+    line-height: 0.9;
+    text-align: center;
+    /* 做旧效果 */
+    mix-blend-mode: screen;
+    filter: contrast(1.1);
+  }
+
+  @media (max-width: 640px) {
+    .seal {
+      width: 70px; height: 70px; right: -54px;
+    }
+    .seal-inner { font-size: 30px; }
+  }
+
+  .cover-subtitle {
+    font-family: var(--serif-cn);
+    font-weight: 300;
+    font-size: clamp(22px, 3vw, 32px);
+    color: var(--ink-soft);
+    margin-bottom: 56px;
+    letter-spacing: 0.08em;
+  }
+
+  .cover-subtitle .sep {
+    color: var(--moss);
+    margin: 0 18px;
+    font-weight: 300;
+  }
+
+  .cover-meta {
+    font-family: var(--sans-cn);
+    font-size: 13px;
+    color: var(--ink-mute);
+    line-height: 2.2;
+    letter-spacing: 0.05em;
+  }
+
+  .cover-meta .tag {
+    display: inline-block;
+    padding: 3px 10px;
+    border: 1px solid var(--rule);
+    border-radius: 2px;
+    margin: 0 4px;
+    font-size: 11px;
+    color: var(--ink-soft);
+    background: rgba(255,255,255,0.3);
+  }
+
+  .cover-quote {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 36px 0 0;
+    border-top: 1px solid var(--rule-soft);
+  }
+
+  .cover-quote-text {
+    font-family: var(--serif-cn);
+    font-weight: 300;
+    font-size: 19px;
+    line-height: 2;
+    color: var(--ink-soft);
+    letter-spacing: 0.03em;
+  }
+
+  .cover-quote-text .highlight {
+    color: var(--moss);
+    font-weight: 500;
+    background: linear-gradient(transparent 65%, rgba(45, 74, 62, 0.12) 65%);
+    padding: 0 2px;
+  }
+
+  .cover-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    font-family: var(--sans-cn);
+    font-size: 11px;
+    color: var(--ink-faint);
+    letter-spacing: 0.2em;
+  }
+
+  .scroll-hint {
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+    letter-spacing: 0.4em;
+    color: var(--ink-mute);
+    animation: bob 2.4s ease-in-out infinite;
+  }
+
+  @keyframes bob {
+    0%, 100% { transform: translateY(0); opacity: 0.5; }
+    50% { transform: translateY(8px); opacity: 1; }
+  }
+
+  /* =================== CHAPTER =================== */
+  section.chapter {
+    padding: 120px 0 80px;
+    position: relative;
+  }
+
+  section.chapter + section.chapter {
+    border-top: 1px solid var(--rule-soft);
+  }
+
+  .ch-label {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 40px;
+    font-family: var(--sans-cn);
+    font-size: 12px;
+    color: var(--ink-mute);
+    letter-spacing: 0.35em;
+  }
+
+  .ch-num {
+    font-family: var(--serif-cn);
+    font-weight: 500;
+    font-size: 22px;
+    color: var(--moss);
+    letter-spacing: 0;
+  }
+
+  .ch-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, var(--rule) 0%, transparent 100%);
+    max-width: 120px;
+  }
+
+  h2.ch-title {
+    font-family: var(--serif-cn);
+    font-weight: 700;
+    font-size: clamp(34px, 5vw, 52px);
+    line-height: 1.25;
+    letter-spacing: 0.02em;
+    margin-bottom: 24px;
+    color: var(--ink);
+  }
+
+  .ch-lede {
+    font-family: var(--serif-cn);
+    font-weight: 300;
+    font-size: 22px;
+    line-height: 1.75;
+    color: var(--ink-soft);
+    margin-bottom: 56px;
+    padding-left: 24px;
+    border-left: 2px solid var(--moss);
+    letter-spacing: 0.02em;
+  }
+
+  /* =================== BODY TEXT =================== */
+  p {
+    margin-bottom: 22px;
+    text-align: justify;
+    hyphens: auto;
+  }
+
+  p strong {
+    font-weight: 600;
+    color: var(--ink);
+    background: linear-gradient(transparent 68%, rgba(45, 74, 62, 0.15) 68%);
+    padding: 0 1px;
+  }
+
+  p em {
+    font-style: italic;
+    color: var(--ink-soft);
+  }
+
+  .drop::first-letter {
+    font-family: var(--serif-cn);
+    font-weight: 700;
+    font-size: 4.2em;
+    float: left;
+    line-height: 0.9;
+    margin: 6px 10px 0 0;
+    color: var(--moss);
+  }
+
+  /* =================== PULL QUOTE =================== */
+  .pullquote {
+    margin: 64px -16px;
+    padding: 40px 48px 40px 56px;
+    position: relative;
+    background: var(--paper-2);
+    border-left: 3px solid var(--moss);
+  }
+
+  .pullquote::before {
+    content: "「";
+    position: absolute;
+    top: -8px;
+    left: 12px;
+    font-family: var(--serif-cn);
+    font-size: 80px;
+    color: var(--moss);
+    opacity: 0.22;
+    line-height: 1;
+  }
+
+  .pullquote-text {
+    font-family: var(--serif-cn);
+    font-weight: 500;
+    font-size: 26px;
+    line-height: 1.7;
+    color: var(--ink);
+    letter-spacing: 0.02em;
+  }
+
+  .pullquote-text .em {
+    color: var(--moss);
+    font-weight: 600;
+  }
+
+  .pullquote-text .em-gold {
+    color: var(--gold);
+    font-weight: 600;
+  }
+
+  .pullquote-attr {
+    margin-top: 18px;
+    font-family: var(--sans-cn);
+    font-size: 12px;
+    color: var(--ink-mute);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  .iq {
+    color: var(--moss-deep);
+    font-weight: 500;
+  }
+
+  /* marginalia / side note */
+  .aside {
+    margin: 40px 0;
+    padding: 24px 28px;
+    background: rgba(45, 74, 62, 0.04);
+    border: 1px dashed var(--rule);
+    font-size: 15px;
+    color: var(--ink-soft);
+    line-height: 1.8;
+    position: relative;
+  }
+
+  .aside-label {
+    display: inline-block;
+    font-family: var(--sans-cn);
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    color: var(--moss);
+    margin-bottom: 10px;
+    font-weight: 500;
+  }
+
+  .aside.gold {
+    background: rgba(138, 111, 50, 0.05);
+  }
+
+  .aside.gold .aside-label { color: var(--gold-deep); }
+
+  /* =================== TWO PATHS =================== */
+  .twopath {
+    margin: 64px 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  @media (max-width: 720px) {
+    .twopath { grid-template-columns: 1fr; }
+  }
+
+  .path-card {
+    padding: 32px 28px;
+    background: var(--paper-2);
+    border: 1px solid var(--rule);
+    position: relative;
+  }
+
+  .path-card.path-a {
+    background: linear-gradient(160deg, rgba(20,16,10,0.04) 0%, var(--paper-2) 70%);
+  }
+
+  .path-card.path-b {
+    background: linear-gradient(160deg, rgba(138,111,50,0.08) 0%, var(--paper-2) 70%);
+    border-color: var(--gold);
+  }
+
+  .path-tag {
+    display: inline-block;
+    font-family: var(--sans-cn);
+    font-size: 10px;
+    letter-spacing: 0.35em;
+    padding: 3px 10px;
+    background: var(--ink);
+    color: var(--paper);
+    margin-bottom: 16px;
+  }
+
+  .path-card.path-b .path-tag {
+    background: var(--gold);
+  }
+
+  .path-title {
+    font-family: var(--serif-cn);
+    font-weight: 700;
+    font-size: 24px;
+    color: var(--ink);
+    margin-bottom: 8px;
+    letter-spacing: 0.02em;
+  }
+
+  .path-sub {
+    font-family: var(--serif-en);
+    font-style: italic;
+    font-size: 14px;
+    color: var(--ink-mute);
+    margin-bottom: 18px;
+  }
+
+  .path-examples {
+    font-size: 14.5px;
+    color: var(--ink-soft);
+    line-height: 1.85;
+    padding-top: 14px;
+    border-top: 1px dashed var(--rule);
+  }
+
+  .path-examples .eg {
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  .path-examples .eg::before {
+    content: "· ";
+    color: var(--gold);
+  }
+
+  /* =================== VALUE SHIFT VISUAL =================== */
+  .value-shift {
+    margin: 72px 0;
+    padding: 44px 32px;
+    background: var(--paper-2);
+    border: 1px solid var(--rule);
+  }
+
+  .value-shift-title {
+    text-align: center;
+    font-family: var(--sans-cn);
+    font-size: 12px;
+    letter-spacing: 0.4em;
+    color: var(--moss);
+    margin-bottom: 36px;
+  }
+
+  .value-ladder {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .value-step {
+    padding: 20px 24px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    position: relative;
+  }
+
+  .value-step + .value-step { border-top: 1px dashed var(--rule); }
+
+  .value-step .step-from {
+    font-family: var(--sans-cn);
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    color: var(--ink-faint);
+    min-width: 60px;
+  }
+
+  .value-step .step-content {
+    flex: 1;
+    font-family: var(--serif-cn);
+    font-size: 19px;
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  .value-step .step-content .sm {
+    display: block;
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--ink-mute);
+    margin-top: 4px;
+  }
+
+  .value-step.deepest .step-content {
+    color: var(--moss);
+    font-weight: 700;
+    font-size: 24px;
+  }
+
+  .value-step.deepest {
+    background: rgba(45,74,62,0.06);
+    border-top: 2px solid var(--moss) !important;
+    padding: 28px 24px;
+  }
+
+  /* =================== PRINTER METAPHOR =================== */
+  .printer-viz {
+    margin: 64px 0;
+    padding: 48px 24px;
+    background: linear-gradient(180deg, var(--paper) 0%, var(--paper-2) 100%);
+    border: 1px solid var(--rule);
+    text-align: center;
+  }
+
+  .printer-viz svg {
+    max-width: 580px;
+    width: 100%;
+    height: auto;
+  }
+
+  .printer-caption {
+    margin-top: 28px;
+    font-family: var(--serif-cn);
+    font-style: italic;
+    font-size: 15px;
+    color: var(--ink-mute);
+    line-height: 1.8;
+    max-width: 480px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* =================== STAIRCASE (THREE STEPS) =================== */
+  .staircase {
+    margin: 72px 0 48px;
+    padding: 56px 24px 24px;
+    background: var(--paper-2);
+    border: 1px solid var(--rule);
+    position: relative;
+  }
+
+  .staircase-title {
+    text-align: center;
+    font-family: var(--sans-cn);
+    font-size: 12px;
+    letter-spacing: 0.4em;
+    color: var(--moss);
+    margin-bottom: 48px;
+  }
+
+  .staircase-viz {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 4px;
+    max-width: 640px;
+    margin: 0 auto 40px;
+    min-height: 280px;
+  }
+
+  .stair {
+    flex: 1;
+    background: var(--paper);
+    border: 1.5px solid var(--ink-soft);
+    border-bottom: none;
+    padding: 24px 18px;
+    text-align: center;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    transition: all 0.3s;
+  }
+
+  .stair-1 { height: 160px; background: var(--paper); }
+  .stair-2 { height: 220px; background: #efe7d2; }
+  .stair-3 {
+    height: 280px;
+    background: var(--moss);
+    color: var(--paper);
+    border-color: var(--moss);
+  }
+
+  .stair-num {
+    font-family: var(--serif-en);
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    color: var(--ink-faint);
+    margin-bottom: 8px;
+  }
+
+  .stair-3 .stair-num { color: var(--gold-light); }
+
+  .stair-name {
+    font-family: var(--serif-cn);
+    font-weight: 700;
+    font-size: 22px;
+    letter-spacing: 0.1em;
+    color: var(--ink);
+    margin-bottom: 6px;
+  }
+
+  .stair-3 .stair-name { color: var(--paper); }
+
+  .stair-en {
+    font-family: var(--serif-en);
+    font-style: italic;
+    font-size: 12px;
+    color: var(--ink-mute);
+  }
+
+  .stair-3 .stair-en { color: rgba(244,237,224,0.6); }
+
+  .stair-desc {
+    font-family: var(--sans-cn);
+    font-size: 12px;
+    color: var(--ink-mute);
+    line-height: 1.6;
+    margin-top: 10px;
+  }
+
+  .stair-3 .stair-desc { color: rgba(244,237,224,0.75); }
+
+  .staircase-arrow {
+    text-align: center;
+    font-family: var(--serif-en);
+    font-style: italic;
+    font-size: 14px;
+    color: var(--ink-mute);
+    letter-spacing: 0.2em;
+  }
+
+  .staircase-arrow::before {
+    content: "⎯⎯  ";
+    color: var(--gold);
+  }
+
+  .staircase-arrow::after {
+    content: "  →";
+    color: var(--gold);
+  }
+
+  /* =================== STEP DETAIL BLOCKS =================== */
+  .step-block {
+    margin: 48px 0;
+    border-left: 3px solid var(--moss);
+    padding-left: 24px;
+  }
+
+  .step-block .step-num {
+    font-family: var(--serif-en);
+    font-size: 14px;
+    letter-spacing: 0.3em;
+    color: var(--gold);
+    margin-bottom: 6px;
+  }
+
+  .step-block .step-heading {
+    font-family: var(--serif-cn);
+    font-weight: 700;
+    font-size: 28px;
+    color: var(--ink);
+    margin-bottom: 8px;
+  }
+
+  .step-block .step-solves {
+    font-family: var(--serif-en);
+    font-style: italic;
+    font-size: 15px;
+    color: var(--ink-mute);
+    margin-bottom: 20px;
+  }
+
+  /* =================== STAMP (印章) =================== */
+  .stamp {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 72px;
+    height: 72px;
+    background: var(--seal-red);
+    color: var(--paper);
+    font-family: var(--serif-cn);
+    font-weight: 700;
+    font-size: 28px;
+    transform: rotate(-4deg);
+    margin: 0 6px;
+    border: 2px double rgba(244,237,224,0.35);
+  }
+
+  .stamp-inline {
+    display: inline-block;
+    padding: 2px 10px;
+    background: var(--seal-red);
+    color: var(--paper);
+    font-family: var(--serif-cn);
+    font-weight: 500;
+    font-size: 0.9em;
+    transform: rotate(-2deg);
+    margin: 0 3px;
+  }
+
+  /* =================== SIGNATURE FINALE =================== */
+  .signature-scene {
+    margin: 72px 0 48px;
+    padding: 72px 32px;
+    background: var(--paper-3);
+    border: 1px solid var(--rule);
+    text-align: center;
+    position: relative;
+  }
+
+  .signature-scene::before,
+  .signature-scene::after {
+    content: "";
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    border: 2px solid var(--gold);
+  }
+
+  .signature-scene::before {
+    top: 16px; left: 16px;
+    border-right: none; border-bottom: none;
+  }
+
+  .signature-scene::after {
+    bottom: 16px; right: 16px;
+    border-left: none; border-top: none;
+  }
+
+  .signature-year {
+    font-family: var(--serif-en);
+    font-size: 18px;
+    font-style: italic;
+    color: var(--ink-mute);
+    letter-spacing: 0.2em;
+    margin-bottom: 16px;
+  }
+
+  .signature-q {
+    font-family: var(--serif-cn);
+    font-weight: 500;
+    font-size: clamp(26px, 4vw, 40px);
+    line-height: 1.5;
+    color: var(--ink);
+    letter-spacing: 0.04em;
+    margin-bottom: 40px;
+  }
+
+  .signature-q .em {
+    color: var(--seal-red);
+    font-weight: 700;
+  }
+
+  .signature-mark {
+    display: inline-block;
+    width: 120px;
+    height: 120px;
+    background: var(--seal-red);
+    color: var(--paper);
+    font-family: var(--serif-cn);
+    font-weight: 700;
+    font-size: 56px;
+    line-height: 120px;
+    transform: rotate(-5deg);
+    border: 3px double rgba(244,237,224,0.4);
+    box-shadow: 3px 4px 0 rgba(156,58,40,0.15);
+  }
+
+  /* =================== FINALE (DARK) =================== */
+  .finale {
+    padding: 120px 0 100px;
+    text-align: center;
+    background: var(--moss-deep);
+    color: var(--paper);
+    position: relative;
+  }
+
+  .finale::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(circle at 30% 40%, rgba(138,111,50,0.08) 0%, transparent 50%),
+      radial-gradient(circle at 70% 60%, rgba(244,237,224,0.03) 0%, transparent 50%);
+    pointer-events: none;
+  }
+
+  .finale > * { position: relative; z-index: 1; }
+
+  .finale .wrap { padding: 0 32px; }
+
+  .finale-label {
+    font-family: var(--sans-cn);
+    font-size: 11px;
+    letter-spacing: 0.5em;
+    color: var(--gold-light);
+    margin-bottom: 32px;
+  }
+
+  .finale-text {
+    font-family: var(--serif-cn);
+    font-weight: 300;
+    font-size: clamp(22px, 3vw, 32px);
+    line-height: 1.75;
+    max-width: 680px;
+    margin: 0 auto 32px;
+    letter-spacing: 0.03em;
+  }
+
+  .finale-text .em {
+    color: var(--gold-light);
+    font-weight: 500;
+  }
+
+  .finale-sig {
+    display: inline-block;
+    margin-top: 40px;
+    padding-top: 24px;
+    border-top: 1px solid rgba(244,237,224,0.2);
+    font-family: var(--serif-en);
+    font-style: italic;
+    font-size: 16px;
+    color: rgba(244,237,224,0.55);
+  }
+
+  /* =================== LOGIC CHAIN =================== */
+  .logic-chain {
+    margin: 48px 0;
+    padding: 40px 36px;
+    background: var(--paper-2);
+    border: 1px solid var(--rule);
+    counter-reset: step;
+  }
+
+  .logic-chain-title {
+    font-family: var(--sans-cn);
+    font-size: 12px;
+    letter-spacing: 0.4em;
+    color: var(--moss);
+    margin-bottom: 28px;
+    text-align: center;
+  }
+
+  .logic-step-item {
+    padding: 16px 0 16px 52px;
+    position: relative;
+    border-bottom: 1px dashed var(--rule);
+    font-size: 15.5px;
+    line-height: 1.85;
+    color: var(--ink-soft);
+  }
+
+  .logic-step-item:last-child { border-bottom: none; }
+
+  .logic-step-item::before {
+    counter-increment: step;
+    content: counter(step, cjk-ideographic);
+    position: absolute;
+    left: 0;
+    top: 16px;
+    font-family: var(--serif-cn);
+    font-weight: 600;
+    font-size: 18px;
+    color: var(--moss);
+    width: 38px;
+  }
+
+  .logic-step-item strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  /* =================== QUOTE GRID (金句汇总) =================== */
+  .quote-grid {
+    margin: 56px 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  @media (max-width: 720px) {
+    .quote-grid { grid-template-columns: 1fr; }
+  }
+
+  .quote-card {
+    padding: 24px 22px;
+    background: var(--paper-2);
+    border-top: 2px solid var(--gold);
+    border-right: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    border-left: 1px solid var(--rule);
+  }
+
+  .quote-card .q-label {
+    font-family: var(--sans-cn);
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    color: var(--gold-deep);
+    margin-bottom: 8px;
+  }
+
+  .quote-card .q-text {
+    font-family: var(--serif-cn);
+    font-size: 15.5px;
+    line-height: 1.8;
+    color: var(--ink-soft);
+    font-style: normal;
+  }
+
+  .quote-card .q-text .em { color: var(--moss); font-weight: 600; }
+
+  /* =================== FOOTER =================== */
+  footer {
+    padding: 56px 32px 40px;
+    text-align: center;
+    border-top: 1px solid var(--rule);
+    font-family: var(--sans-cn);
+    font-size: 12px;
+    color: var(--ink-mute);
+    line-height: 2;
+    letter-spacing: 0.1em;
+    background: var(--paper);
+  }
+
+  footer .foot-title {
+    font-family: var(--serif-cn);
+    font-size: 15px;
+    color: var(--ink-soft);
+    margin-bottom: 12px;
+    letter-spacing: 0.2em;
+  }
+
+  /* =================== TOC =================== */
+  .toc {
+    position: fixed;
+    top: 50%;
+    right: 24px;
+    transform: translateY(-50%);
+    z-index: 100;
+    padding: 16px 0;
+    font-family: var(--sans-cn);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    mix-blend-mode: multiply;
+  }
+
+  .toc-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: var(--ink-faint);
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    transition: color 0.3s;
+  }
+
+  .toc-item .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--ink-faint);
+    transition: all 0.3s;
+  }
+
+  .toc-item .label {
+    opacity: 0;
+    transform: translateX(4px);
+    transition: all 0.3s;
+    white-space: nowrap;
+  }
+
+  .toc-item:hover { color: var(--moss); }
+  .toc-item:hover .dot {
+    background: var(--moss);
+    transform: scale(1.6);
+  }
+  .toc-item:hover .label {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  .toc-item.active .dot {
+    background: var(--moss);
+    transform: scale(1.4);
+  }
+  .toc-item.active { color: var(--moss); }
+
+  @media (max-width: 960px) {
+    .toc { display: none; }
+  }
+
+  /* keyword highlights */
+  .kw {
+    font-weight: 500;
+    color: var(--ink);
+    border-bottom: 1px solid var(--moss);
+    padding-bottom: 1px;
+  }
+
+  .kw-green {
+    color: var(--moss);
+    font-weight: 600;
+  }
+
+  .kw-gold {
+    color: var(--gold-deep);
+    font-weight: 600;
+  }
+
+  /* ornamental divider */
+  .divider {
+    margin: 48px auto;
+    width: 80px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .divider::before, .divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--rule);
+  }
+
+  .divider-mark {
+    color: var(--moss);
+    font-family: var(--serif-cn);
+    font-size: 14px;
+  }
+
+  /* Example card (for stories) */
+  .story-card {
+    margin: 40px 0;
+    padding: 28px 32px;
+    background: linear-gradient(135deg, rgba(138,111,50,0.05) 0%, var(--paper-2) 100%);
+    border: 1px solid var(--rule);
+    position: relative;
+  }
+
+  .story-card::before {
+    content: "案例";
+    position: absolute;
+    top: -10px;
+    left: 24px;
+    background: var(--gold);
+    color: var(--paper);
+    font-family: var(--sans-cn);
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    padding: 3px 12px;
+  }
+
+  .story-card .story-title {
+    font-family: var(--serif-cn);
+    font-weight: 600;
+    font-size: 17px;
+    color: var(--ink);
+    margin-bottom: 10px;
+    margin-top: 4px;
+  }
+
+  .story-card .story-body {
+    font-size: 15px;
+    line-height: 1.85;
+    color: var(--ink-soft);
+  }
+
+  .story-card .story-body p { margin-bottom: 14px; text-align: left; }
+  .story-card .story-body p:last-child { margin-bottom: 0; }
+
+  .story-card .story-lesson {
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px dashed var(--rule);
+    font-family: var(--serif-cn);
+    font-style: italic;
+    font-size: 14px;
+    color: var(--moss);
+  }
+
+  /* Parameter visualization (for 丰富性) */
+  .param-viz {
+    margin: 48px 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  @media (max-width: 640px) {
+    .param-viz { grid-template-columns: 1fr; }
+  }
+
+  .param-box {
+    padding: 28px 24px;
+    background: var(--paper-2);
+    border: 1px solid var(--rule);
+  }
+
+  .param-box.thin { background: var(--paper-2); }
+  .param-box.rich { background: linear-gradient(160deg, rgba(45,74,62,0.06) 0%, var(--paper-2) 100%); border-color: var(--moss); }
+
+  .param-title {
+    font-family: var(--sans-cn);
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    margin-bottom: 14px;
+  }
+
+  .param-box.thin .param-title { color: var(--ink-mute); }
+  .param-box.rich .param-title { color: var(--moss); }
+
+  .param-list {
+    list-style: none;
+    padding: 0;
+  }
+
+  .param-list li {
+    font-family: var(--serif-cn);
+    font-size: 15px;
+    padding: 6px 0;
+    color: var(--ink-soft);
+    border-bottom: 1px dotted var(--rule);
+  }
+
+  .param-list li:last-child { border-bottom: none; }
+
+  .param-list li::before {
+    content: "— ";
+    color: var(--gold);
+  }
+
+  .param-box.rich .param-list li::before {
+    color: var(--moss);
+  }
+
+  .param-caption {
+    margin-top: 14px;
+    font-family: var(--serif-en);
+    font-style: italic;
+    font-size: 13px;
+    color: var(--ink-mute);
+  }
+
+</style>
+</head>
+<body>
+
+<!-- =================== FLOATING TOC =================== -->
+<nav class="toc" id="toc">
+  <a class="toc-item" href="#ch1"><span class="dot"></span><span class="label">一 · 起点</span></a>
+  <a class="toc-item" href="#ch2"><span class="dot"></span><span class="label">二 · 实现不再值钱</span></a>
+  <a class="toc-item" href="#ch3"><span class="dot"></span><span class="label">三 · 你是谁</span></a>
+  <a class="toc-item" href="#ch4"><span class="dot"></span><span class="label">四 · 独特性</span></a>
+  <a class="toc-item" href="#ch5"><span class="dot"></span><span class="label">五 · 丰富性</span></a>
+  <a class="toc-item" href="#ch6"><span class="dot"></span><span class="label">六 · 魅力</span></a>
+  <a class="toc-item" href="#ch7"><span class="dot"></span><span class="label">七 · 签名</span></a>
+  <a class="toc-item" href="#ch8"><span class="dot"></span><span class="label">八 · 金句</span></a>
+</nav>
+
+<!-- =================== COVER =================== -->
+<div class="cover">
+  <div class="cover-top">
+    <span>罗振宇 · 分享整理</span>
+    <span class="vertical-mark">2026 · 04 · 08</span>
+  </div>
+
+  <div class="cover-center">
+    <div class="cover-kicker">On Producing Yourself in the Age of AI</div>
+    <div class="cover-title-wrap">
+      <h1 class="cover-title">签名</h1>
+      <div class="seal">
+        <div class="seal-inner">之<br>印</div>
+      </div>
+    </div>
+    <div class="cover-subtitle">
+      独特<span class="sep">·</span>丰富<span class="sep">·</span>魅力
+    </div>
+
+    <div class="cover-meta">
+      <span class="tag">主题演讲</span>
+      <span class="tag">AI 时代人还能干啥</span>
+      <span class="tag">三个台阶</span>
+      <br>
+      主讲 · 罗振宇(得到创始人)　&emsp;地点 · 亦庄
+    </div>
+
+    <div class="cover-quote" style="margin-top: 64px;">
+      <div class="cover-quote-text">
+        从今天起,认真地把自己这个<span class="highlight">产品</span>、<br>
+        或者叫<span class="highlight">作品</span>生产出来——<br>
+        不妨想想,10 年后你的那个<span class="highlight">签名</span>,<br>
+        它到底值多少钱?
+      </div>
+    </div>
+  </div>
+
+  <div class="cover-bottom">
+    <span>A keynote · 把自己作为作品</span>
+    <span class="scroll-hint">SCROLL ↓</span>
+  </div>
+</div>
+
+<!-- =================== CHAPTER 1 =================== -->
+<section class="chapter" id="ch1">
+  <div class="wrap">
+    <div class="ch-label">
+      <span class="ch-num">一</span>
+      <span>起点</span>
+      <span class="ch-line"></span>
+      <span>THE LIBERAL ARTS WAY OUT</span>
+    </div>
+
+    <h2 class="ch-title">文科生的焦虑,<br>与经济学留给普通人的一条逃生通道</h2>
+
+    <div class="ch-lede">
+      演讲一开始,罗振宇没有直接讲 AI 观点,而是先把自己放在一个"AI 时代跟不上变化的人"的位置上。
+    </div>
+
+    <p class="drop">他用一种自嘲式的表达交代自己的身份:</p>
+
+    <div class="pullquote">
+      <div class="pullquote-text">
+        尤其又是一个 50 岁开外的<span class="em">老登文科生</span>,<br>
+        这就更费劲。
+      </div>
+      <div class="pullquote-attr">— 开场自嘲</div>
+    </div>
+
+    <p>这段开场非常重要,因为它完成了两个动作。</p>
+
+    <p><strong>第一,降低距离感。</strong>他不是以技术专家、趋势布道者的姿态出现,而是把自己放在"普通人也会焦虑"的位置上。这让听众很容易带入:如果连他这样长期输出观点的人都觉得吃力,那么很多普通人的不安就是正常的。</p>
+
+    <p><strong>第二,把问题从"技术进步"转成"普通人怎么办"。</strong>这不是一场"AI 有多厉害"的演讲,而是一场"如果我不是 AI 核心玩家,我怎么办"的演讲。</p>
+
+    <p>他提到,<span class="iq">"刚刚学会了,又说不对了;才说不变了,又下文件了"</span>——这种"持续追赶、持续落后"的感觉,是很多人面对 AI 时最真实的感受。所以这场演讲真正要回答的,不是技术问题,而是:<strong>如果一个人并没有直接搭上 AI 这班车,他还有没有机会?</strong></p>
+
+    <p>他给出的破局思路不是鸡汤,而是来自经济学铁律——</p>
+
+    <div class="pullquote">
+      <div class="pullquote-text">
+        价值来自于<span class="em">稀缺性</span>。<br>
+        哪热闹哪越充裕,好像机会是多,<br>
+        但是这个地方稀缺性就不太够;<br>
+        于是因为这个地方热闹,<br>
+        会带来<span class="em">另外一些地方的稀缺</span>,<br>
+        所以那个地方也会产生价值。
+      </div>
+      <div class="pullquote-attr">— 价值铁律</div>
+    </div>
+
+    <p>这是经济学留给文科生、留给所有觉得自己已经快落伍的人的<strong>一条逃生通道</strong>。</p>
+
+    <p>顺着这条逻辑,他抛出了整场第一个核心判断:</p>
+
+    <div class="twopath">
+      <div class="path-card path-a">
+        <div class="path-tag">机会一</div>
+        <div class="path-title">热闹的地方</div>
+        <div class="path-sub">The Epicenter</div>
+        <p style="font-size: 14.5px; color: var(--ink-soft); line-height: 1.85;">
+          最硬的技术、最前沿的赛道、最多资源聚集的中心。造车、造模型、造机器人、进大厂做程序员——过去 20 年普通人最确切的翻身之路,大多指向这里。
+        </p>
+        <div class="path-examples">
+          <span class="eg">AI、机器人、算力、芯片</span>
+          <span class="eg">互联网创业、大厂程序员</span>
+        </div>
+      </div>
+
+      <div class="path-card path-b">
+        <div class="path-tag">机会二</div>
+        <div class="path-title">因为热闹<br>而变得稀缺的地方</div>
+        <div class="path-sub">The Complementary</div>
+        <p style="font-size: 14.5px; color: var(--ink-soft); line-height: 1.85;">
+          中心越热闹,与它互补的领域就越稀缺。汽车多了 → 石油、停车位值钱;手机多了 → 注意力稀缺 → 自媒体、直播电商崛起。
+        </p>
+        <div class="path-examples">
+          <span class="eg">汽车 → 石油、停车位</span>
+          <span class="eg">手机 → 注意力 → 自媒体</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="pullquote">
+      <div class="pullquote-text">
+        每个时代其实都会出现两个机会。<br>
+        第一个机会就是<span class="em">热闹的地方</span>,<br>
+        比如说 AI,比如说机器人;<br>
+        但第二个机会出现在<br>
+        <span class="em">因为热闹而变得稀缺的地方</span>。
+      </div>
+    </div>
+
+    <p>他自己十几年前做自媒体,就是因为互联网让注意力稀缺;现在他追问的,是同样的问题在 AI 时代会怎样再次展开——<strong>假如你觉得追不上最新的潮流、最硬的技术,那就去琢磨:稀缺性会产生在什么领域?什么东西会变得越来越稀缺?</strong></p>
+
+    <div class="aside">
+      <div class="aside-label">· 这场演讲真正要追问的 ·</div>
+      带着这个问题再回头审视 AI——它到底改变了什么?真正稀缺的东西,会出现在哪?这才是接下来所有推导的起点。
+    </div>
+  </div>
+</section>
+
+<!-- =================== CHAPTER 2 =================== -->
+<section class="chapter" id="ch2">
+  <div class="wrap">
+    <div class="ch-label">
+      <span class="ch-num">二</span>
+      <span>实现不再值钱</span>
+      <span class="ch-line"></span>
+      <span>THE COST OF REALIZATION → 0</span>
+    </div>
+
+    <h2 class="ch-title">AI 颠覆的不是职业,<br>而是人类文明"实现想法"的整套逻辑</h2>
+
+    <div class="ch-lede">
+      过去几年,人们讨论 AI 时,往往停留在"哪些岗位会消失"。但在罗振宇看来,这种讨论还停留在表层。他要推进一层。
+    </div>
+
+    <p>他提出了一个很有辨识度的说法——<strong>AI 不只是"人工智能",它更像是"实现智能"</strong>。</p>
+
+    <p>所谓"实现智能",意思是 AI 的价值不只体现在回答问题、辅助分析、提供建议,而在于它越来越强地承担了<span class="kw">"把人的念头快速变成可见结果"</span>的功能。写文章、生图、生视频、编代码、做方案,甚至未来通过机器人把数字指令直接转化为物理产品和服务——这些趋势都在说明同一个事实:</p>
+
+    <div class="pullquote">
+      <div class="pullquote-text">
+        从<span class="em">"想到"</span>到<span class="em">"做到"</span>之间的距离,<br>
+        正在被迅速缩短。
+      </div>
+    </div>
+
+    <p>也因此,他对近几年那些"人类最后堡垒"的说法提出了直接质疑。很多人习惯安慰自己:没关系,创造性还属于人类,审美还属于人类,判断力还属于人类——AI 再厉害也只能做工具。但他的态度是,这种说法在现实面前已经越来越站不住脚:</p>
+
+    <div class="pullquote">
+      <div class="pullquote-text">
+        我见过的 AI,<br>
+        <span class="em">审美也比人强,taste 也比人强,<br>
+        判断力也比人强</span>——<br>
+        我不知道最后还会剩下什么。
+      </div>
+      <div class="pullquote-attr">— 对"人类最后堡垒"的直接质疑</div>
+    </div>
+
+    <p>这句话之所以有冲击力,不只是因为它尖锐,而是因为它把很多人不愿意面对的趋势说透了。<strong>但这还不是他最关键的观点。</strong></p>
+
+    <p>真正重要的是,他接着把问题"翻了过来"——如果说过去人类社会的核心难题,是"有很多想法,却没有足够能力把它实现",那么整个人类文明其实都建立在解决这个矛盾之上。</p>
+
+    <p>教育系统为什么存在?是为了训练人有能力把想法落地。资本市场为什么重要?是为了给那些有想法但缺资源的人配置资金。企业组织为什么会形成?是为了把分散的人力、物力、技术整合起来,共同完成某种实现。甚至人们对<span class="kw-green">工程师、政治家、创业者</span>的崇拜,本质上也来自这一点:</p>
+
+    <div class="aside">
+      <div class="aside-label">· 人类为什么崇拜他们 ·</div>
+      工程师把图纸变成桥梁和机器,政治家把理念变成社会共识,创业者把一个念头变成公司和产品。<br><br>
+      <strong>换句话说,过去社会之所以给某些人更高回报,是因为"实现能力"本身极度稀缺。谁更能把事情做成,谁就更有价值。</strong>
+    </div>
+
+    <p>而 AI 的颠覆性,<strong>恰恰在于它开始侵蚀这项稀缺性</strong>。罗振宇的意思不是说"实现能力完全不重要了",而是说:实现的门槛正在大幅降低,原来需要高度专业训练、大量协作流程和较高资源成本才能完成的事,未来会越来越多地变成一种普遍可得的能力。</p>
+
+    <div class="printer-viz">
+      <svg viewBox="0 0 560 220" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="gold-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#b8945a"/>
+            <stop offset="100%" stop-color="#6b5424"/>
+          </linearGradient>
+        </defs>
+
+        <!-- Brain / idea -->
+        <g transform="translate(60, 100)">
+          <circle cx="0" cy="0" r="36" fill="#f4ede0" stroke="#14100a" stroke-width="1.5"/>
+          <text x="0" y="6" text-anchor="middle" font-family="'Noto Serif SC', serif" font-size="20" font-weight="500" fill="#14100a">念头</text>
+          <text x="0" y="60" text-anchor="middle" font-family="'Noto Sans SC', sans-serif" font-size="10" fill="#5c5142" letter-spacing="3">IDEA</text>
+        </g>
+
+        <!-- Printer machine -->
+        <g transform="translate(280, 70)">
+          <rect x="-70" y="0" width="140" height="70" fill="#2d4a3e" stroke="#14100a" stroke-width="1"/>
+          <rect x="-50" y="14" width="100" height="6" fill="#8a6f32"/>
+          <rect x="-50" y="26" width="100" height="6" fill="#8a6f32"/>
+          <rect x="-50" y="38" width="100" height="6" fill="#8a6f32"/>
+          <rect x="-50" y="50" width="100" height="6" fill="#8a6f32"/>
+          <!-- light -->
+          <circle cx="50" cy="10" r="3" fill="#b8945a">
+            <animate attributeName="opacity" values="0.3;1;0.3" dur="1.8s" repeatCount="indefinite"/>
+          </circle>
+          <text x="0" y="92" text-anchor="middle" font-family="'Noto Serif SC', serif" font-size="14" font-weight="600" fill="#2d4a3e">巨型打印机</text>
+          <text x="0" y="108" text-anchor="middle" font-family="'Noto Sans SC', sans-serif" font-size="10" fill="#5c5142" letter-spacing="2">AI · 机器人 · 系统</text>
+        </g>
+
+        <!-- Arrow from idea -->
+        <path d="M 100 100 L 205 100" stroke="#8a6f32" stroke-width="1.8" fill="none" marker-end="url(#ahead2)"/>
+        <defs>
+          <marker id="ahead2" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto">
+            <polygon points="0 0, 8 3, 0 6" fill="#8a6f32"/>
+          </marker>
+        </defs>
+
+        <!-- Output products -->
+        <g transform="translate(450, 40)">
+          <rect x="0" y="0" width="60" height="36" fill="#f4ede0" stroke="#8a6f32"/>
+          <text x="30" y="22" text-anchor="middle" font-family="'Noto Serif SC', serif" font-size="11" fill="#14100a">文章</text>
+        </g>
+        <g transform="translate(450, 86)">
+          <rect x="0" y="0" width="60" height="36" fill="#f4ede0" stroke="#8a6f32"/>
+          <text x="30" y="22" text-anchor="middle" font-family="'Noto Serif SC', serif" font-size="11" fill="#14100a">图像</text>
+        </g>
+        <g transform="translate(450, 132)">
+          <rect x="0" y="0" width="60" height="36" fill="#f4ede0" stroke="#8a6f32"/>
+          <text x="30" y="22" text-anchor="middle" font-family="'Noto Serif SC', serif" font-size="11" fill="#14100a">视频</text>
+        </g>
+        <g transform="translate(450, 178)">
+          <rect x="0" y="0" width="60" height="36" fill="#f4ede0" stroke="#8a6f32"/>
+          <text x="30" y="22" text-anchor="middle" font-family="'Noto Serif SC', serif" font-size="11" fill="#14100a">产品</text>
+        </g>
+
+        <!-- Arrows to output -->
+        <path d="M 360 100 L 440 58" stroke="#8a6f32" stroke-width="1.2" fill="none" stroke-dasharray="3 3"/>
+        <path d="M 360 100 L 440 104" stroke="#8a6f32" stroke-width="1.2" fill="none" stroke-dasharray="3 3"/>
+        <path d="M 360 100 L 440 150" stroke="#8a6f32" stroke-width="1.2" fill="none" stroke-dasharray="3 3"/>
+        <path d="M 360 100 L 440 196" stroke="#8a6f32" stroke-width="1.2" fill="none" stroke-dasharray="3 3"/>
+      </svg>
+      <div class="printer-caption">
+        一个模糊的想法 → AI 这台"巨型打印机"<br>
+        → 文章、图像、视频、产品、服务……<br>
+        <strong style="color:var(--moss)">所见即所得,所想即所成。</strong>
+      </div>
+    </div>
+
+    <p>他用《哪吒 2》来承接这个判断。在他看来,这部电影的重要性不只是票房高,而是它展示了一个原型:<span class="iq">"一个人脑子里面有独特的想法,他知道自己要什么,这个世界就能给他什么。"</span>饺子并不是传统电影圈的人,但只要他脑中有那个故事,资本、技术、人员、创作资源就会奔赴到他手下,最终把原本只存在于头脑中的东西变成一部现实作品。</p>
+
+    <p>这就意味着,社会对人的评价标准,可能要发生一次深刻调整——</p>
+
+    <div class="pullquote">
+      <div class="pullquote-text">
+        你会干什么?你能实现什么?<br>
+        这个事将来变得<span class="em">不值钱</span>。<br>
+        关键是——<br>
+        <span class="em">你想要什么?</span>
+      </div>
+      <div class="pullquote-attr">— 价值逻辑的整体翻转</div>
+    </div>
+
+    <p>这句话表面看起来很轻,其实分量很重。<strong>因为"想要什么"不是简单的个人偏好,也不是随口的欲望表达,而是一个人对世界、对自己、对意义的整体判断。</strong>它背后涉及审美、价值观、人生经验、问题意识、内在渴望,甚至还涉及一个人能否承担自己选择的后果。</p>
+
+    <p>AI 正在迫使社会的价值重心,<span class="kw-green">从"实现者"向"定义者"转移</span>,从"执行能力"向"愿景、判断与欲望的表达能力"转移。</p>
+  </div>
+</section>
+
+<!-- =================== CHAPTER 3 =================== -->
+<section class="chapter" id="ch3">
+  <div class="wrap">
+    <div class="ch-label">
+      <span class="ch-num">三</span>
+      <span>你是谁</span>
+      <span class="ch-line"></span>
+      <span>WHO ARE YOU</span>
+    </div>
+
+    <h2 class="ch-title">比"想要什么"更深的问题,<br>是"你是谁"</h2>
+
+    <div class="ch-lede">
+      一个人之所以会想要某些东西,并不只是因为外部机会摆在那里,更根本的原因在于:他是一个什么样的人,拥有怎样的感受方式、价值取向和生命经验。
+    </div>
+
+    <div class="value-shift">
+      <div class="value-shift-title">· 价值重心的三次下沉 ·</div>
+      <div class="value-ladder">
+        <div class="value-step">
+          <div class="step-from">过去</div>
+          <div class="step-content">
+            你能干什么?会什么?能实现什么?
+            <span class="sm">价值 = 执行能力 · 技能稀缺性</span>
+          </div>
+        </div>
+        <div class="value-step">
+          <div class="step-from">转折</div>
+          <div class="step-content">
+            你想要什么?
+            <span class="sm">价值 = 方向感 · 愿景 · 欲望结构</span>
+          </div>
+        </div>
+        <div class="value-step deepest">
+          <div class="step-from">最深</div>
+          <div class="step-content">
+            你是谁?
+            <span class="sm" style="color: var(--moss-light);">价值 = 独特人格 · 不可复制的自己</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <p>为了承接这个判断,罗振宇引用了王兴那句话:</p>
+
+    <div class="pullquote">
+      <div class="pullquote-text">
+        人本身,才是<span class="em">终极的艺术品</span>。<br>
+        可惜——<br>
+        既没法保存,又没法复制。
+      </div>
+      <div class="pullquote-attr">— 王兴 · 饭否</div>
+    </div>
+
+    <p>这句话的作用非常关键。<strong>它把"人"从通常意义上的生产者、创作者、使用者,转成了一个更本体的位置:人不只是制造作品的人,人自己也可以被理解为作品。</strong>只是,这件作品和画作、电影、产品不同——它高度流动,稍纵即逝,几乎不可能被完整定格。</p>
+
+    <p>一个人今天早上的念头和中午的念头可能都不同,某一刻的情绪、状态、领悟、心灵形状,也会在极短时间内变化。也就是说,<span class="kw">人身上最珍贵的东西,往往恰恰是那些不可复刻、不可批量、不可稳定存储的部分</span>。</p>
+
+    <p>这也是为什么,人类过去总是需要借助各种外部形式来"保存自己"——绘画、音乐、影像、文字、戏剧、建筑。不是因为人天生喜欢制造作品,而是因为人无法直接把自己的内在存在留住,所以必须借助某种中介,把那一瞬间的感受、理解、人格片段,转换成可被看见、可被传递的形式。</p>
+
+    <p>但 AI 的出现会让这件事情发生变化。<strong>过去由于制作门槛很高,人必须通过艰难的训练和复杂的流程,才能把内在状态外化为作品;而未来,当 AI 让一切外在形式都变得越来越容易,外在形式本身的稀缺性会下降。</strong>未来不稀缺的,是"作品长什么样";真正稀缺的,反而是——<strong style="color:var(--moss)">这个作品背后到底是谁。</strong></p>
+
+    <p>为此,他用了一个非常有意境的佛家比喻:</p>
+
+    <div class="pullquote">
+      <div class="pullquote-text">
+        明亮月夜里,<br>
+        天下的江河湖海,<br>
+        甚至每一口古井里,<br>
+        都映着<span class="em">一轮月亮</span>。<br>
+        <br>
+        但真正的月亮——<br>
+        只有天上那孤独的<span class="em">一轮</span>。
+      </div>
+    </div>
+
+    <p>他在这里其实是在区分两件事:<span class="kw-green">外在作品是映像,内在自我是本体</span>。过去,人们容易把注意力都放在映像上——作品多不多、产品强不强、表达好不好;而在 AI 时代的深处,人们也许会越来越意识到,真正稀缺的不是那一层映像,而是<strong>投射出这些映像的那轮"月亮"本身</strong>。</p>
+
+    <div class="pullquote">
+      <div class="pullquote-text">
+        在 AI 时代的深处,<br>
+        人最重要的产品、或者说作品,<br>
+        不是什么别的东西——<br>
+        <span class="em">就是我们自己。</span>
+      </div>
+      <div class="pullquote-attr">— 整场演讲的核心翻转</div>
+    </div>
+
+    <p>这句话不能被简单理解成"个人 IP"或"包装自己"。罗振宇在这里说的,不是表层的形象经营,不是社交媒体时代那种快速打造标签的技巧,而是更深层的一种存在论判断:</p>
+
+    <div class="aside gold">
+      <div class="aside-label">· 与"学会用 AI"完全不同的一个结论 ·</div>
+      最近几年很多人告诉我们:AI 时代来了,你要学会用 AI,才能赢得竞争。但罗振宇这一次想提出的是相反的结论——<br><br>
+      <strong style="color:var(--gold-deep);font-size:16px;">你未必需要首先把自己训练成一个比别人更熟练的 AI 使用者,你更需要把自己塑造成一个足够独特的人。</strong><br><br>
+      因为 AI 最终会越来越像一种普遍可调用的能力基础设施,它会帮大量普通人实现内容生产、创意落地和产品外化;但 AI 无法自动替你长出一个独特的人格,无法替你活出丰富的人生,也无法替你决定"你到底是谁"。<br><br>
+      <em>而偏偏这些,正是未来最值钱的部分。</em>
+    </div>
+
+    <p>到这里,问题已经落在了一个看似古老、实则在 AI 时代重新变得尖锐的命题上:<strong>如果世界越来越擅长帮每个人把想法实现出来,那么人最该投入心力经营的,究竟不是工具,不是技能清单,不是外部身份,而是——自己。</strong></p>
+
+    <p>既然"人自己"将成为未来最重要的作品,那么问题就不再只是抽象地谈"做自己",而是要具体讨论——</p>
+
+    <p style="text-align:center; font-family: var(--serif-cn); font-size: 22px; font-weight: 500; color: var(--moss); margin: 48px 0 8px;">
+      一个人究竟怎样才能把自己真正生产出来?
+    </p>
+    <p style="text-align:center; font-family: var(--serif-en); font-style: italic; font-size: 16px; color: var(--ink-mute); margin-bottom: 32px;">
+      How does one produce oneself?
+    </p>
+
+    <p>这就进入了他后半场最实操的部分——<strong>三个台阶</strong>。</p>
+
+    <div class="staircase">
+      <div class="staircase-title">· 把自己生产出来的三个台阶 ·</div>
+      <div class="staircase-viz">
+        <div class="stair stair-1">
+          <div class="stair-num">STEP 01</div>
+          <div class="stair-name">独特性</div>
+          <div class="stair-en">Distinctiveness</div>
+          <div class="stair-desc">让自己被<br>看见、被识别</div>
+        </div>
+        <div class="stair stair-2">
+          <div class="stair-num">STEP 02</div>
+          <div class="stair-name">丰富性</div>
+          <div class="stair-en">Richness</div>
+          <div class="stair-desc">让独特性<br>有足够的厚度</div>
+        </div>
+        <div class="stair stair-3">
+          <div class="stair-num">STEP 03</div>
+          <div class="stair-name">魅力</div>
+          <div class="stair-en">Charisma</div>
+          <div class="stair-desc">长出一个别人<br>进不去的世界</div>
+        </div>
+      </div>
+      <div class="staircase-arrow">从被看见,到值得被靠近</div>
+    </div>
+  </div>
+</section>
+
+<!-- =================== CHAPTER 4: 独特性 =================== -->
+<section class="chapter" id="ch4">
+  <div class="wrap">
+    <div class="ch-label">
+      <span class="ch-num">四</span>
+      <span>第一台阶 · 独特性</span>
+      <span class="ch-line"></span>
+      <span>DISTINCTIVENESS</span>
+    </div>
+
+    <h2 class="ch-title">稀缺性的核心来源:<br>让世界知道"这是你"</h2>
+
+    <div class="ch-lede">
+      "独特性"不是一个空泛的个性口号,也不是社交平台上轻飘飘的"做自己"。它首先意味着:你必须成为一个可以被识别、被区分、被明确感知到的人。
+    </div>
+
+    <p>为了说明这一点,罗振宇讲了一个书画界的段子——</p>
+
+    <div class="story-card">
+      <div class="story-title">师母手里的那枚章</div>
+      <div class="story-body">
+        <p>很多书画老师碍于面子会给朋友写字。字可以写,但如果要<strong>盖章</strong>,情况就不一样了。</p>
+        <p>"章不在我手里,在你师母手里。去跟师母谈。"师母可就不认什么江湖面子和交情了——"我们家老师,一平方尺多少钱?要想盖章,你得给钱。"</p>
+        <p>同一幅字、同一个作者,有没有那枚章,决定了它是不是进入市场、是不是拥有流通价值。</p>
+      </div>
+      <div class="story-lesson">
+        作品本身或许已经完成,但决定它是否真正值钱的,恰恰是那个能够标明 "这是谁的作品" 的印记。
+      </div>
+    </div>
+
+    <p>这就是未来世界的基本模型:<strong>你把自己这个人格生产出来,然后你有权利在这个世界的任何 AI 给你做出来的作品上盖个章——"这是我的"。于是它开始值钱。</strong></p>
+
+    <p style="text-align:center; margin: 32px 0;">
+      <span class="stamp-inline">这是我的</span>
+      <span class="stamp-inline" style="transform: rotate(1deg);">这是我的</span>
+      <span class="stamp-inline" style="transform: rotate(-3deg);">这是我的</span>
+    </p>
+
+    <div class="pullquote">
+      <div class="pullquote-text">
+        你的<span class="em">独特性</span>,<br>
+        是未来几乎你所有价值的来源。
+      </div>
+    </div>
+
+    <p><strong>但问题在于:独特性究竟从哪里来?</strong>罗振宇没有给出那种浪漫化的答案("找到真我""回归内心"之类),而是先指出了一个更现实的障碍——</p>
+
+    <p><strong>现代社会,尤其是工业文明塑造出来的教育与竞争体系,本质上长期在压制独特性,而不是鼓励独特性。</strong></p>
+
+    <p>过去两三百年的工业化文明,底层密码其实是<span class="kw-green">"一致性"</span>。工业社会最需要的是标准件、可复制流程、规模化组织,所以它自然会偏好一致性高、差异性低的人。教育制度也是这一逻辑的延伸:统一教材、统一课堂、统一标准、统一考试。</p>
+
+    <p><span class="kw">总分制</span>尤其典型。它表面上是在评价综合能力,实际上却在不断强化一种"补短板"的心智模型:你哪怕某一项极强,也未必能被制度充分识别;但只要某一项太弱,就会被拉下来。于是,个体在长时间的社会化过程中,很容易形成一种深层习惯——<strong>不是去发展自己的强项和差异,而是不断把自己往"合格""均衡""不要出错"的方向修正。</strong></p>
+
+    <div class="pullquote">
+      <div class="pullquote-text">
+        教育的发展方向就是五个字——<br>
+        <span class="em">逃离一致性</span>。
+      </div>
+    </div>
+
+    <p>这个判断放在 AI 时代尤其重要。因为机器和系统越来越擅长处理标准化、一致化、可复制的部分;<strong>人如果仍然把自己训练成一个高度标准化的人,就等于主动把自己推进最容易被替代、最缺乏议价能力的位置。</strong></p>
+
+    <p>他接着做了一个非常关键的细化——</p>
+
+    <div class="aside">
+      <div class="aside-label">· 对成年人的一个重要区分 ·</div>
+      成年人并不是没有独特性。每个人的经历、偏好、情绪结构、思维方式本来就不同。<br><br>
+      <strong>真正的问题,不是"怎么变得独特",而是"怎么让自己的独特性被显现、被识别"。</strong><br><br>
+      很多人进入工作、组织、竞争环境之后,会不自觉进入一种"考场态"——拿统一标准衡量自己,拼命补缺补差,用别人的模板要求自己,最终把那些原本有差异的部分一点点磨平。这恰恰是在消灭自己的独特性。
+    </div>
+
+    <p>顺着这个思路,王尔德那句名言就有了新的分量:</p>
+
+    <div class="pullquote" style="text-align:center;">
+      <div class="pullquote-text" style="font-size: 30px;">
+        做你自己吧——<br>
+        因为<span class="em">别人都有人做了</span>。
+      </div>
+      <div class="pullquote-attr" style="text-align:center;">— 王尔德</div>
+    </div>
+
+    <p><strong>那怎样才能真正把独特性"生产出来"?他的答案非常简单,但也非常硬——靠行动。</strong></p>
+
+    <p>这里的行动,不是泛泛的"多做事",而是<span class="kw-green">去做一道你自己给自己出的题</span>。不是沿着既定赛道继续卷,而是做一件能够体现你自身判断、兴趣和视角的事,一件别人没有规定你必须做、但你选择去做的事。</p>
+
+    <div class="story-card">
+      <div class="story-title">上海师范大学大二学生的那封邮件</div>
+      <div class="story-body">
+        <p>有一天罗振宇突然收到一封邮件,来自上海师范大学公共管理专业一个大二学生。邮件大意是:看了《文明之旅》几期节目,觉得大概摸到了这种节目的写法,所以主动写了一篇"1050 年"的节目稿寄给他。</p>
+        <p>那篇稿子明显借助了 AI,但罗振宇看完立刻回信:"写得特别好,你能不能来我们公司实习?我现在就可以把你毕业之后的 offer 给你。"</p>
+        <p>(学生回复:不好意思,我不喜欢北京,我留在上海。)</p>
+      </div>
+      <div class="story-lesson">
+        他没有走常规路径——没有把自己塞进"打印 1000 份简历、拼学生会、攒绩点"的标准竞争流程里,而是通过一个极小、但极具识别度的动作,瞬间显现出了自己的独特性。
+      </div>
+    </div>
+
+    <p>这个故事之所以重要,不在于"用 AI 写稿也能拿 offer",而在于它生动说明了一点:<strong>真正让人被看见的,往往不是多么宏大的成就,而是一个独属于自己的行动。</strong>这个行动不一定多难,也不一定多轰动,它的关键在于——它不是标准流程要求你做的,而是你自己为自己出的题。</p>
+
+    <div class="pullquote">
+      <div class="pullquote-text">
+        通过一个<span class="em">独特的行动</span>,<br>
+        而不是所谓的<span class="em">竞争</span>,<br>
+        来提高自己在这世上的可能性。
+      </div>
+    </div>
+
+    <p>竞争当然仍然存在,但如果一个人只会在别人定义的标准里竞争,他很可能会越努力越相似;<strong>而真正高价值的人,往往是那些能跳出统一模板,用自己的方式把自己"签出来"的人。</strong></p>
+
+    <div class="divider">
+      <span class="divider-mark">※</span>
+    </div>
+
+    <p style="text-align:center; font-size: 16px; color: var(--ink-mute); font-style: italic;">
+      但仅仅"有特色"还不够。如果只有表面的差异,却没有足够厚的生命经验和内在世界支撑,<br>
+      这种独特也很容易变成浅层标签。于是需要第二个台阶——
+    </p>
+  </div>
+</section>
+
+<!-- =================== CHAPTER 5: 丰富性 =================== -->
+<section class="chapter" id="ch5">
+  <div class="wrap">
+    <div class="ch-label">
+      <span class="ch-num">五</span>
+      <span>第二台阶 · 丰富性</span>
+      <span class="ch-line"></span>
+      <span>RICHNESS</span>
+    </div>
+
+    <h2 class="ch-title">让独特性更有厚度:<br>参数多,而不是项目多</h2>
+
+    <div class="ch-lede">
+      独特如果只是形式上的"和别人不一样",而缺乏内在厚度,很快就会变成一种轻飘飘的差异化表演。真正能够撑起独特性的,是这个动作背后那整套更复杂、更饱满的生命经验与精神世界。
+    </div>
+
+    <p>为了说明这一点,罗振宇引用了印度裔导演<span class="kw-gold">塔西姆·辛</span>的一个说法。</p>
+
+    <div class="story-card">
+      <div class="story-title">一支 30 秒广告的"真正单价"</div>
+      <div class="story-body">
+        <p>客户嫌他拍 30 秒广告太贵,他反驳说:你买的不是 30 秒片子本身——</p>
+        <p style="padding-left: 16px; border-left: 2px solid var(--gold); color: var(--moss); font-style: italic;">
+          你花的这几百万美金,买到的是<br>
+          我喝过的每一口酒,品尝的每一杯咖啡,<br>
+          吃过的每一餐美食,读过的每一本书,<br>
+          坐过的每一把椅子,谈过的每一段恋爱,<br>
+          去过的每一个地方——<br>
+          <br>
+          最后,这些生命经历的总和,才凝结成那 30 秒。
+        </p>
+      </div>
+      <div class="story-lesson">
+        一个作品之所以有味道,不只是因为创作者掌握了某种技术,而是因为他的生命里有更多层次的感受、记忆、判断和触角——这些东西平时看不见,但一旦进入表达,就会变成作品的质地。
+      </div>
+    </div>
+
+    <p>罗振宇特别提醒,"丰富"这个词很容易被误解。很多人一听到丰富,会想到履历很长、经历很多、兴趣很广,好像把生活项目越堆越多,就等于变丰富了。<strong>但他的意思并不是这个。</strong></p>
+
+    <div class="pullquote">
+      <div class="pullquote-text">
+        丰富并不是<span class="em">多</span>——<br>
+        丰富是你的<span class="em">参数多</span>,<span class="em">变量多</span>。
+      </div>
+      <div class="pullquote-attr">— 对"丰富"的重新定义</div>
+    </div>
+
+    <p>他举了两个非常生动的例子,来解释什么叫"参数过少"——</p>
+
+    <div class="param-viz">
+      <div class="param-box thin">
+        <div class="param-title">· 参数过少的"牛马人生" ·</div>
+        <ul class="param-list">
+          <li>升职</li>
+          <li>加薪</li>
+          <li>放假</li>
+        </ul>
+        <div class="param-caption">
+          最后整个人的精神状态,<br>
+          被压缩成"要么卷、要么躺平"。
+        </div>
+      </div>
+
+      <div class="param-box thin">
+        <div class="param-title">· 参数过少的"相亲现场" ·</div>
+        <ul class="param-list">
+          <li>有房吗?</li>
+          <li>有车吗?</li>
+          <li>一个月挣多少?</li>
+          <li>将来做家务吗?</li>
+          <li>彩礼有没有五金?</li>
+        </ul>
+        <div class="param-caption">
+          已经穷尽了他对理想伴侣的全部想象。<br>
+          问题不是想得少,是<strong style="color:var(--moss)">参数太少</strong>。
+        </div>
+      </div>
+    </div>
+
+    <p>罗振宇想借这些例子说明,<strong>人之所以显得单薄,不一定是因为经历少,而往往是因为理解世界的参数太少。</strong>真正丰富的人,不只是去过很多地方、认识很多人,而是他面对世界时,有更多变量可以调动——他能看到别人看不到的层次,能理解更多看似不相干的关系,能在同一件事里感受到别人感受不到的细节。</p>
+
+    <p>这种丰富,不是信息量的堆积,而是<span class="kw-green">心灵结构的扩容</span>。</p>
+
+    <p>罗振宇随后把这个判断落回到了自己身上。他坦言,过去几年因为长期做《文明之旅》,他的生活其实越来越单薄——每天基本就是在家写稿、录节目,再处理一点公司事务,整个人的时间虽然很满,但生命状态却变得越来越窄。</p>
+
+    <div class="aside">
+      <div class="aside-label">· 他今年开始做的那件事 ·</div>
+      今年年初,他开始做一件事:<strong style="color:var(--moss)">每天发一段视频日记</strong>。<br><br>
+      表面上看,这像是一个内容输出动作,是在做自媒体、做流量。但他说,这件事最重要的价值,其实不是让别人看到自己,而是——<br><br>
+      <strong>倒逼自己去重新接触世界,让自己变得更丰富。</strong><br><br>
+      因为一旦决定每天都要说点什么,生活就不能一直停留在封闭、重复、单一的节奏里。为了让内容有新意,他必须去经历新的事,去接触新的现场,去感受新的东西。
+    </div>
+
+    <p>他举了一个很有代表性的例子:有一天他在网上看到龙一最后一场音乐会的复刻版本,几乎没怎么犹豫就买了票。后来他意识到,更现实的推动力是——<span class="iq">"我已经连续在家写了好几天稿子,视频日记快要没东西可讲了。如果去听一场音乐会,当天至少就有一个新的感受可说。"</span></p>
+
+    <p>这个理由听上去甚至有点"不够高尚",但恰恰因为如此,才更真实地说明了他想表达的那个机制:</p>
+
+    <div class="pullquote">
+      <div class="pullquote-text">
+        行动最大的好处是——<br>
+        倒逼你自己变得<span class="em">丰富</span>,<br>
+        倒逼你把自己的<span class="em">参数打开</span>,<br>
+        倒逼你变成<span class="em">另外一个人</span>。
+      </div>
+    </div>
+
+    <p>这正是行动的另一个深层功能。前面讲独特性时,行动的作用是<span class="kw">"让你被识别"</span>;到了丰富性这里,行动的作用变成了<span class="kw-green">"改造你自己"</span>。</p>
+
+    <p>也因此,罗振宇提出了一个非常值得注意的判断:</p>
+
+    <div class="pullquote">
+      <div class="pullquote-text">
+        如果你愿意把自己当作一个产品来经营,<br>
+        你会发现:<br>
+        这个产品的<span class="em">生产</span>和这个产品的<span class="em">营销</span>,<br>
+        本质上可能是一回事——<br>
+        是一枚硬币的两面。
+      </div>
+    </div>
+
+    <p>这句话的意思不是鼓吹自我包装,而是在说:对一个真正把"自己"当作长期作品来打磨的人而言,<strong>表达本身就是塑造,展示本身也是生成。你不是先拥有一个完整的自己,再去把它展示出来;很多时候,恰恰是在不断表达、不断行动、不断把自己放到世界里去之后,那个更丰富的自己才逐渐长出来。</strong></p>
+
+    <div class="divider">
+      <span class="divider-mark">※</span>
+    </div>
+
+    <p style="text-align:center; font-size: 16px; color: var(--ink-mute); font-style: italic;">
+      但即便一个人已经足够独特、足够丰富,这些仍然可能只是停留在"自己内部"的积累。<br>
+      它们是否能真正对外产生吸引力、召唤力和价值回报,<br>
+      还取决于第三个层面——
+    </p>
+  </div>
+</section>
+
+<!-- =================== CHAPTER 6: 魅力 =================== -->
+<section class="chapter" id="ch6">
+  <div class="wrap">
+    <div class="ch-label">
+      <span class="ch-num">六</span>
+      <span>第三台阶 · 魅力</span>
+      <span class="ch-line"></span>
+      <span>CHARISMA</span>
+    </div>
+
+    <h2 class="ch-title">魅力不是口才、不是长相,<br>而是身后有一个别人进不去的世界</h2>
+
+    <div class="ch-lede">
+      独特性解决的是"你能否被看见",丰富性解决的是"你是否有足够厚的内在内容";而魅力所回答的,是一个更外部化的问题——为什么这个人值得别人被吸引、被召唤,甚至愿意围绕他形成关系、资源和共识。
+    </div>
+
+    <p>罗振宇首先做了一个很重要的澄清:</p>
+
+    <div class="pullquote">
+      <div class="pullquote-text">
+        魅力不是长得好看,不是帅,<br>
+        不是口若悬河,<br>
+        不是有某一种能力让人炫目——<br>
+        <br>
+        <span class="em">魅力,是因为这个人的身后<br>
+        拥有一个庞大但别人进不去的世界。</span>
+      </div>
+      <div class="pullquote-attr">— 魅力的重新定义</div>
+    </div>
+
+    <p>这个定义非常值得玩味。所谓"庞大但别人进不去的世界",说的不是神秘感,也不是故作高深,而是<strong>一个人经过长期积累之后,在自己内部建立起来的那套独特生命结构</strong>——那里包含他的经验、信念、选择、伤痕、愿力、审美、坚持与路径。</p>
+
+    <p>这些东西外人可以感知,可以被吸引,但无法轻易复制或进入。也正因为无法轻易进入,所以它会天然形成一种张力:<span class="kw">人会想靠近,想理解,想看看那里面究竟有什么</span>。魅力于是就诞生了。</p>
+
+    <div class="story-card">
+      <div class="story-title">那位登过喜马拉雅、到过南极点的"英雄"</div>
+      <div class="story-body">
+        <p>罗振宇曾经托人去见过一个登过喜马拉雅山、去过南极点的人。</p>
+        <p>"那个人我见了面之后我发现他也不怎么会说话,我跟他聊不出个啥。但是我觉得这样的英雄我必须带我的女儿去见一见。"</p>
+        <p>原因不复杂——不是因为这个人会表演,不是因为他说话有煽动性,而是因为他背后有一个普通人难以抵达的世界:那个世界由他的经历构成,由他的选择构成,由他曾经抵达过的极限情境构成。</p>
+      </div>
+      <div class="story-lesson">
+        一个人只要真正走过、做过、承担过某些别人没有经历过的东西,他身上就会自然长出一种难以替代的吸引力。魅力不一定来自外显技巧,它常常来自生命本身积累出的深度。
+      </div>
+    </div>
+
+    <p>他接着又讲了一个更有意思的例子——</p>
+
+    <div class="story-card">
+      <div class="story-title">溥仪给胡适打的那通电话</div>
+      <div class="story-body">
+        <p>1924 或 25 年的某一天,16 岁的溥仪在宫里玩烦了,翻电话本看到胡适的名字,就打过去说:咱俩见一面呗。胡适特别高兴,两人真的见了。</p>
+        <p>从意识形态上看,他们几乎站在两个完全相反的极端:一个是封建皇权的象征,一个是现代自由主义的代表。按理说他们应该是"仇人"。但他们依然形成了互相吸引的关系。</p>
+      </div>
+      <div class="story-lesson">
+        不是因为他们立场一致,而是因为他们各自背后,都有一大坨对方无法轻易进入、却又真实存在的世界。魅力并不要求人与人之间必须相似——真正构成吸引力的,往往恰恰是彼此身上那种巨大而独特的差异。
+      </div>
+    </div>
+
+    <p>这一点很重要,因为它把<strong>魅力从"社交技巧"中剥离出来了</strong>。很多人误以为,只要学会更好表达、掌握一点沟通术、练出个人风格,就可以拥有魅力。但那些只是表层。</p>
+
+    <div class="aside gold">
+      <div class="aside-label">· 为什么魅力必须排在第三 ·</div>
+      <strong>没有独特性</strong>,一个人就无法清晰呈现"我是谁";<br>
+      <strong>没有丰富性</strong>,一个人的差异又容易变得单薄和表面化;<br>
+      只有当前两者都经过时间沉淀之后,一个人才能慢慢拼出属于自己的那个"庞大世界"。<br><br>
+      <strong style="color:var(--gold-deep)">魅力,是独特性与丰富性经过时间压缩之后,形成的外部感受。</strong><br>
+      别人未必能完整讲清你为什么有魅力,但他能感受到:这个人身后确实站着一个大东西。
+    </div>
+
+    <p>罗振宇在这里还顺手把魅力和价值连接了起来。他举了一个很贴近前文"AI 降低实现成本"的例子:</p>
+
+    <p>假设未来办一场大会的所有环节——场地布置、策划、物料生成、执行流程——都可以被 AI 和机器人一键完成,那么真正还剩下什么不能被外包?</p>
+
+    <div class="pullquote">
+      <div class="pullquote-text">
+        答案是:<br>
+        <span class="em">为什么会有人来?</span><br>
+        <br>
+        <span style="font-size:18px;color:var(--ink-soft);font-weight:400;">
+        技术可以完成执行,<br>
+        但技术不能自动生成<span class="em">号召力</span>。
+        </span>
+      </div>
+    </div>
+
+    <p>于是,魅力的重要性就一下子凸显出来了:一个人即便拥有再强的工具系统,如果他自己没有魅力、没有一个让人愿意靠近的"庞大世界",他依然很难真正形成影响力和价值回报。</p>
+
+    <p>也正是在这里,罗振宇引用了孔子的那句话——</p>
+
+    <div class="pullquote" style="text-align:center;">
+      <div class="pullquote-text" style="font-size: 38px; letter-spacing: 0.15em;">
+        <span class="em">君子,不器。</span>
+      </div>
+      <div class="pullquote-attr" style="text-align:center;">— 论语 · 为政</div>
+    </div>
+
+    <p>他说,孔子说这句话的时候,2500 年前他并不知道有 AI 诞生,但这句话就是我们在 AI 时代最好的心灵抚慰的良药。</p>
+
+    <p><span class="kw-green">工业时代、职业社会、竞争逻辑,很容易把人训练成"器"</span>:擅长什么,就把自己限定成什么;负责什么,就以为自己只能是什么。但如果 AI 恰恰越来越像那个"最庞大的器",越来越能承担各种具体功能,那么人反而更需要从"器"的逻辑里退出来。</p>
+
+    <div class="pullquote">
+      <div class="pullquote-text">
+        AI 时代给人的真正机会,<br>
+        也许不只是更高效地做工具——<br>
+        而是终于有机会<br>
+        <span class="em">不再把自己活成工具</span>。
+      </div>
+    </div>
+
+    <p>到这一步,"把自己生产出来"才算真正完成。<strong>一个人不只是知道自己是谁,也不只是积累了足够丰富的参数,而是终于通过长期行动,把这些东西拼成了一个完整而有召唤力的世界。</strong></p>
+  </div>
+</section>
+
+<!-- =================== CHAPTER 7: 签名 FINALE =================== -->
+<section class="chapter" id="ch7">
+  <div class="wrap">
+    <div class="ch-label">
+      <span class="ch-num">七</span>
+      <span>签名</span>
+      <span class="ch-line"></span>
+      <span>YOUR SIGNATURE IN TEN YEARS</span>
+    </div>
+
+    <h2 class="ch-title">整场演讲的落点:<br>10 年后,你的那个签名值多少钱?</h2>
+
+    <div class="ch-lede">
+      如果把整场演讲连起来看,罗振宇真正想完成的,其实是一场关于"人如何重新理解自身价值"的转换。
+    </div>
+
+    <div class="logic-chain">
+      <div class="logic-chain-title">· 从"焦虑"到"签名"的整条链路 ·</div>
+
+      <div class="logic-step-item">
+        机会从来有两种:<strong>热闹的地方</strong>,以及<strong>因为热闹而变得稀缺的地方</strong>。
+      </div>
+      <div class="logic-step-item">
+        AI 真正改变的,不只是职业结构,而是"实现"的逻辑——<strong>从"想到"到"做到"之间的距离正在迅速缩短</strong>。
+      </div>
+      <div class="logic-step-item">
+        既然实现越来越廉价,决定价值的关键,就从"你能做什么"转向"<strong>你想要什么</strong>"。
+      </div>
+      <div class="logic-step-item">
+        而"你想要什么"最终又会落回到——"<strong>你是谁</strong>"。
+      </div>
+      <div class="logic-step-item">
+        所以未来最重要的作品,不是你生产的外部成果,<strong>而是你自己</strong>。
+      </div>
+      <div class="logic-step-item">
+        把自己生产出来,要经过三个台阶:<strong>独特性 → 丰富性 → 魅力</strong>。
+      </div>
+      <div class="logic-step-item">
+        最终,一个人值不值钱,不是看他掌握了多少标准技能,<strong>而是看他身上那枚"签名",经过十年、二十年之后,值多少钱。</strong>
+      </div>
+    </div>
+
+    <p>罗振宇给出的答案并不复杂,但分量很重:</p>
+
+    <p style="text-align:center; font-family: var(--serif-cn); font-size: 19px; line-height: 1.9; color: var(--ink-soft); margin: 40px 0;">
+      不要只把自己当作一个职业角色、<br>
+      一个执行工具、<br>
+      一个会做某件事的人——<br>
+      要认真地把自己当作一个<strong style="color:var(--moss)">作品</strong>来生产。<br>
+      <br>
+      给自己出题,采取独特行动;<br>
+      在行动中让自己变得更丰富;<br>
+      再让这些积累慢慢长成魅力。
+    </p>
+
+    <div class="signature-scene">
+      <div class="signature-year">— TEN YEARS FROM NOW —</div>
+      <div class="signature-q">
+        不妨想想——<br>
+        10 年后你的那个<span class="em">签名</span>,<br>
+        它到底<span class="em">值多少钱</span>?
+      </div>
+      <div class="signature-mark">名</div>
+    </div>
+
+    <p style="text-align:center; font-size: 16px; color: var(--ink-mute); font-style: italic; margin-top: 32px;">
+      因为到最后,也许真正值钱的,<br>
+      不是你掌握了多少标准技能——<br>
+      <strong style="color:var(--seal-red);font-style:normal;">而是"你"这个签名本身,到底值多少。</strong>
+    </p>
+  </div>
+</section>
+
+<!-- =================== FINALE =================== -->
+<section class="finale">
+  <div class="wrap">
+    <div class="finale-label">· 一句话收束 ·</div>
+    <div class="finale-text">
+      AI 时代并不只是逼着人去<span class="em">学会更多工具</span>,<br>
+      它更逼着人去回答一个古老但无法回避的问题——<br>
+      <br>
+      如果机器越来越会做事,<br>
+      那么人究竟<br>
+      该把自己<span class="em">活成什么</span>?
+    </div>
+    <div class="finale-sig">— 罗振宇 · 2026.04.08 · 亦庄</div>
+  </div>
+</section>
+
+<!-- =================== CHAPTER 8: 金句汇总 =================== -->
+<section class="chapter" id="ch8" style="background: var(--paper-2);">
+  <div class="wrap">
+    <div class="ch-label">
+      <span class="ch-num">八</span>
+      <span>金句汇总</span>
+      <span class="ch-line"></span>
+      <span>KEY LINES</span>
+    </div>
+
+    <h2 class="ch-title">整场最有力的那些原话,<br>一起放在这里</h2>
+
+    <div class="quote-grid">
+      <div class="quote-card">
+        <div class="q-label">· 价值铁律 ·</div>
+        <div class="q-text">价值来自于<span class="em">稀缺性</span>。哪热闹哪越充裕,好像机会是多,但这个地方稀缺性就不太够;于是因为这里热闹,会带来另外一些地方的稀缺,那个地方也会产生价值。</div>
+      </div>
+
+      <div class="quote-card">
+        <div class="q-label">· 时代机会 ·</div>
+        <div class="q-text">每个时代其实都会出现<span class="em">两个机会</span>:第一个是热闹的地方,比如 AI、比如机器人;第二个出现在——因为热闹而变得稀缺的地方。</div>
+      </div>
+
+      <div class="quote-card">
+        <div class="q-label">· AI 颠覆 ·</div>
+        <div class="q-text">你会干什么?你能实现什么?这个事将来<span class="em">变得不值钱</span>——关键是你<span class="em">想要</span>什么?</div>
+      </div>
+
+      <div class="quote-card">
+        <div class="q-label">· 人类价值 ·</div>
+        <div class="q-text">人的价值,就是告诉这个世界(包括未来无比强大、远远超越于人类的 AI 加机器人):<span class="em">我们要什么</span>。这就是我们的价值。</div>
+      </div>
+
+      <div class="quote-card">
+        <div class="q-label">· 终极艺术品 ·</div>
+        <div class="q-text"><span class="em">人本身才是终极的艺术品</span>,可惜既没法保存,又没法复制。(—— 王兴)</div>
+      </div>
+
+      <div class="quote-card">
+        <div class="q-label">· 独特性 ·</div>
+        <div class="q-text"><span class="em">做你自己吧——因为别人都有人做了。</span>(—— 王尔德)</div>
+      </div>
+
+      <div class="quote-card">
+        <div class="q-label">· 教育方向 ·</div>
+        <div class="q-text">教育的发展方向就是五个字——<span class="em">逃离一致性</span>。</div>
+      </div>
+
+      <div class="quote-card">
+        <div class="q-label">· 行动 ·</div>
+        <div class="q-text">通过一个<span class="em">独特的行动</span>,而不是所谓的<span class="em">竞争</span>,来提高自己在这世上的可能性。</div>
+      </div>
+
+      <div class="quote-card">
+        <div class="q-label">· 丰富 ·</div>
+        <div class="q-text">丰富并不是<span class="em">多</span>——丰富是你的<span class="em">参数多</span>、<span class="em">变量多</span>。</div>
+      </div>
+
+      <div class="quote-card">
+        <div class="q-label">· 行动的功能 ·</div>
+        <div class="q-text">行动最大的好处是——倒逼你自己变得丰富,倒逼你把自己的<span class="em">参数打开</span>,倒逼你变成另外一个人。</div>
+      </div>
+
+      <div class="quote-card">
+        <div class="q-label">· 魅力 ·</div>
+        <div class="q-text">魅力不是长得好看、不是帅、不是口若悬河——魅力,是因为这个人的身后拥有一个<span class="em">庞大但别人进不去的世界</span>。</div>
+      </div>
+
+      <div class="quote-card">
+        <div class="q-label">· 终极指引 ·</div>
+        <div class="q-text">你不需要学会用 AI——你需要<span class="em">成为非常独特的自己</span>,因为 AI 可以帮你实现一切。</div>
+      </div>
+
+      <div class="quote-card" style="grid-column: span 2;">
+        <div class="q-label">· 收束全场 ·</div>
+        <div class="q-text" style="font-size: 17px; font-weight: 500; color: var(--ink);">从今天起,认真地把自己这个产品、或者叫作品生产出来。不妨想想——<span class="em">10 年后你的那个签名,它到底值多少钱?</span></div>
+      </div>
+    </div>
+
+    <div class="divider">
+      <span class="divider-mark">完</span>
+    </div>
+  </div>
+</section>
+
+<!-- =================== FOOTER =================== -->
+<footer>
+  <div class="foot-title">签名 · 人如何把自己生产出来</div>
+  主讲:罗振宇(得到创始人、文明之旅主理人)　·　时间:2026 年 4 月 8 日　·　地点:亦庄<br>
+  本页文档基于完整讲话记录与文字稿整理
+  <br>
+  <br>
+  <span style="font-family: var(--serif-en); font-style: italic; color: var(--ink-faint);">
+    "Produce yourself as the most important work of your life."
+  </span>
+</footer>
+
+<script>
+  const sections = document.querySelectorAll('section.chapter');
+  const tocItems = document.querySelectorAll('.toc-item');
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const id = entry.target.id;
+        tocItems.forEach(item => {
+          item.classList.toggle('active',
+            item.getAttribute('href') === '#' + id);
+        });
+      }
+    });
+  }, { rootMargin: '-40% 0px -50% 0px' });
+
+  sections.forEach(s => observer.observe(s));
+</script>
+
+</body>
+</html>
